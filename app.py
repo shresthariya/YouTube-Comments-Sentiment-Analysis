@@ -56,7 +56,7 @@ init_db()
 def cache_comments(url, comments):
     conn = sqlite3.connect("comments.db")
     c = conn.cursor()
-    ts = datetime.utcnow().isoformat()
+    ts = datetime.now(datetime.UTC).isoformat()
     rows = [(url, comment, ts) for comment in comments]
     c.executemany("INSERT INTO comments (url, comment, ts) VALUES (?, ?, ?)", rows)
     conn.commit()
